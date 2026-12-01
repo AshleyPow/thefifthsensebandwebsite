@@ -24,6 +24,7 @@ export function Navigation() {
   const navItems = [
     { label: "Home", id: "hero" },
     { label: "About", id: "about" },
+    { label: "Venues", id: "venues" },
     // { label: "Music", id: "music" },
     // { label: "Shows", id: "shows" },
     { label: "Gallery", id: "gallery" },
