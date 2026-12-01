@@ -49,11 +49,11 @@ export function Gallery() {
   const galleryImages = [
     {
       url: "/gallery_new_1.jpeg",
-      caption: "Vocal Performance",
+      caption: "Vocal Performer",
     },
     {
       url: "/gallery_2.jpg",
-      caption: "Bassist",
+      caption: "Rhythm Guitarist",
     },
     {
       url: "/gallery_3.jpg",
@@ -61,15 +61,15 @@ export function Gallery() {
     },
     {
       url: "/gallery_4.jpg",
-      caption: "TFS Band",
+      caption: "TFS Drummer",
     },
     {
       url: "/gallery_5.jpg",
       caption: "Keyboardist",
     },
     {
-      url: "/gallery_1.jpg",
-      caption: "Vocalist",
+      url: "/gallery_1.png",  
+      caption: "Bassist",
     },
   ];
 

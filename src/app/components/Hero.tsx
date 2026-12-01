@@ -16,8 +16,8 @@ export function Hero() {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0">
         <img
-          src="/main_banner_new.png"
-          alt="The Fifth Sense performing live"
+          src="/main_banner_formal.jpg"
+          alt="The Fifth Sense band members in formal suits posing against a dark backdrop"
           className="w-full h-full object-cover"
           loading="eager"
           decoding="async"

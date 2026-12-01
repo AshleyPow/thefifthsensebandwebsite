@@ -10,7 +10,7 @@ const MEDIA_DRIVE_URL =
 
 /** Technical rider PDF on Google Drive */
 const TECH_RIDER_URL =
-  "https://drive.google.com/file/d/1dwA6gVKgs-BxsRn3-DFRsst6JXdK1okN/view?usp=sharing";
+  "https://drive.google.com/file/d/1neEI-3IbxSXIpCM8EX_dDll42xCRce4e/view?usp=sharing";
 
 /** Full electronic press kit PDF on Google Drive */
 const EPK_PDF_URL =

@@ -4,7 +4,7 @@ import React, { useRef, useState, useCallback } from "react";
 import { Play, Youtube, X } from "lucide-react";
 
 /** Accepts an 11-char video ID or a full youtube.com / youtu.be URL */
-function getYoutubeVideoId(input: string): string {
+export function getYoutubeVideoId(input: string): string {
   const trimmed = input.trim();
   if (/^[\w-]{11}$/.test(trimmed)) return trimmed;
   try {
@@ -14,7 +14,7 @@ function getYoutubeVideoId(input: string): string {
     }
     const v = u.searchParams.get("v");
     if (v && /^[\w-]{11}$/.test(v)) return v;
-    const embed = u.pathname.match(/\/embed\/([\w-]{11})/);
+    const embed = u.pathname.match(/\/(?:embed|shorts|live)\/([\w-]{11})/);
     if (embed) return embed[1];
   } catch {
     /* not a URL */
@@ -22,11 +22,11 @@ function getYoutubeVideoId(input: string): string {
   return trimmed.slice(0, 11);
 }
 
-function youtubeThumbnailUrl(videoId: string): string {
+export function youtubeThumbnailUrl(videoId: string): string {
   return `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
 }
 
-function youtubeEmbedSrc(videoId: string): string {
+export function youtubeEmbedSrc(videoId: string): string {
   return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
 }
 
@@ -35,27 +35,27 @@ const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/channel/UCu8qm1imEgN0WYIfHB
 
 const videos = [
   {
-    title: "The Fifth Sense - Khamoshiya (Cover)",
+    title: "The Fifth Sense - Khamoshiya (Live Cover)",
     youtube: "https://www.youtube.com/watch?v=cCTtLE_u6cM",
     duration: "00:42",
     // views: "56K",
   },
   {
-    title: "The Fifth Sense - Uptown Funk (Cover)",
-    youtube: "https://www.youtube.com/watch?v=tI6tFPHj-R8",
-    duration: "00:28",
+    title: "The Fifth Sense - Chaiyya Chaiyya (Live Cover)",
+    youtube: "https://www.youtube.com/watch?v=JbL0wRrS1bo",
+    duration: "00:23",
     // views: "125K",
   },
   {
-    title: "The Fifth Sense - Om Shanti Om (Cover)",
+    title: "The Fifth Sense - Om Shanti Om (Live Cover)",
     youtube: "https://www.youtube.com/watch?v=0O1zhtIXPdo",
     duration: "1:21",
     // views: "92K",
   },
   {
-    title: "The Fifth Sense - Aunty Ji (Cover)",
-    youtube: "https://www.youtube.com/watch?v=_0zSqK2cR5Q",
-    duration: "4:12",
+    title: "The Fifth Sense - Heaven (Live Cover)",
+    youtube: "https://www.youtube.com/watch?v=UwstAzgcw-w",
+    duration: "00:40",
     // views: "89K",
   }
 ].map((v) => {

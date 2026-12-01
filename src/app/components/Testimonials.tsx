@@ -1,7 +1,12 @@
-import { motion } from "motion/react";
-import { useInView } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { Quote, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, Quote, Star } from "lucide-react";
+import { getYoutubeVideoId, youtubeEmbedSrc, youtubeThumbnailUrl } from "./Videos";
+
+/** Paste the YouTube link of the testimonial reel here. Empty = video column hidden. */
+const TESTIMONIAL_REEL_URL = "https://www.youtube.com/shorts/X_eXf1F8Wps";
+/** true for a vertical reel/Short (9:16), false for a regular 16:9 video */
+const REEL_IS_VERTICAL = true;
 
 export function Testimonials() {
   const ref = useRef(null);
@@ -76,58 +81,166 @@ export function Testimonials() {
     },
   ];
 
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const reelId = TESTIMONIAL_REEL_URL ? getYoutubeVideoId(TESTIMONIAL_REEL_URL) : null;
+  const current = testimonials[active];
+  const go = (dir: number) =>
+    setActive((i) => (i + dir + testimonials.length) % testimonials.length);
+  const initials = (name: string) =>
+    name.replace(/^Dr\.\s*/, "").split(" ").map((w) => w[0]).slice(0, 2).join("");
+
+  const fadeUp = (delay = 0) => ({
+    initial: false as const,
+    animate: showContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 },
+    transition: { duration: 0.6, delay: isMobile ? 0 : delay },
+  });
+
   return (
-    <section id="testimonials" className="py-24 px-6 bg-[#0A0A0A]" ref={ref}>
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={false}
-          animate={showContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
+    <section id="testimonials" className="py-24 px-6 bg-[#0A0A0A] relative overflow-hidden" ref={ref}>
+      {/* soft brand glow behind the feature */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] rounded-full bg-[#b5da26]/5 blur-[120px]" />
+
+      <div className="max-w-6xl mx-auto relative">
+        <motion.div {...fadeUp()} className="text-center mb-16">
           <span className="text-[#b5da26] text-sm uppercase tracking-[0.3em] font-semibold">
             What People Say
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold mt-4 mb-6">
-            Testimonials
-          </h2>
+          <h2 className="text-4xl md:text-6xl font-bold mt-4 mb-6">Testimonials</h2>
           <div className="w-24 h-1 bg-gradient-to-r from-[#b5da26] to-[#FF4DA6] mx-auto" />
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {testimonials.map((testimonial, index) => (
+        <div
+          className={
+            reelId && REEL_IS_VERTICAL
+              ? "grid lg:grid-cols-[minmax(0,360px)_1fr] gap-10 lg:gap-16 items-center"
+              : "grid gap-12"
+          }
+        >
+          {reelId && (
             <motion.div
-              key={index}
-              initial={false}
-              animate={showContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-              transition={{ duration: 0.4, delay: isMobile ? 0 : index * 0.1 }}
-              className="bg-[#1a1a1a] border border-white/10 rounded-lg p-8 hover:border-[#b5da26]/50 transition-all relative"
+              {...fadeUp(0.1)}
+              className={`relative mx-auto w-full rounded-2xl overflow-hidden border border-white/10 shadow-[0_0_60px_rgba(181,218,38,0.15)] bg-black ${
+                REEL_IS_VERTICAL ? "max-w-[360px] aspect-[9/16]" : "max-w-5xl aspect-video"
+              }`}
             >
-              <div className="absolute top-8 right-8 opacity-10">
-                <Quote size={80} className="text-[#b5da26]" />
-              </div>
-              
-              <div className="flex gap-1 mb-6">
-                {Array.from({ length: testimonial.rating }).map((_, i) => (
-                  <Star
-                    key={i}
-                    size={18}
-                    className="text-[#FF4DA6] fill-[#FF4DA6]"
+              {playing ? (
+                <iframe
+                  title="The Fifth Sense client testimonials"
+                  src={youtubeEmbedSrc(reelId)}
+                  className="absolute inset-0 w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setPlaying(true)}
+                  className="group absolute inset-0 w-full h-full text-left"
+                  aria-label="Play testimonial reel"
+                >
+                  <img
+                    src={youtubeThumbnailUrl(reelId)}
+                    alt=""
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/10" />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="relative flex items-center justify-center">
+                      <span className="absolute w-20 h-20 rounded-full bg-[#b5da26]/40 animate-ping" />
+                      <span className="relative w-20 h-20 rounded-full bg-[#b5da26] flex items-center justify-center group-hover:scale-110 transition-transform shadow-[0_0_30px_rgba(181,218,38,0.5)]">
+                        <Play size={32} className="text-[#0A0A0A] ml-1" fill="currentColor" />
+                      </span>
+                    </span>
+                  </div>
+                  <div className="absolute bottom-0 inset-x-0 p-6">
+                    <span className="text-[#FF4DA6] text-xs uppercase tracking-[0.25em] font-semibold">
+                      Watch the reel
+                    </span>
+                    <p className="text-xl font-bold mt-1">Hear it from our clients</p>
+                  </div>
+                </button>
+              )}
+            </motion.div>
+          )}
+
+          {/* Written testimonials carousel */}
+          <motion.div {...fadeUp(0.2)} className="w-full max-w-3xl mx-auto lg:mx-0 justify-self-center">
+            <div className="flex items-center gap-3 mb-8 text-sm text-gray-400">
+              <div className="flex gap-1">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} size={16} className="text-[#FF4DA6] fill-[#FF4DA6]" />
                 ))}
               </div>
+              <span>
+                <span className="text-white font-semibold">5.0</span> from every client review
+              </span>
+            </div>
 
-              <p className="text-gray-300 text-lg mb-6 leading-relaxed relative z-10">
-                "{testimonial.quote}"
-              </p>
+            <div className="relative min-h-[300px] md:min-h-[260px]">
+              <Quote size={72} className="absolute -top-4 -left-2 text-[#b5da26] opacity-15" />
+              <AnimatePresence mode="wait">
+                <motion.figure
+                  key={active}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -20 }}
+                  transition={{ duration: 0.35 }}
+                  className="relative"
+                >
+                  <blockquote className="text-xl md:text-2xl leading-relaxed text-gray-200 font-light">
+                    {current.quote}
+                  </blockquote>
+                  <figcaption className="mt-8">
+                    <div className="font-bold text-lg">{current.author}</div>
+                    <div className="text-sm text-gray-400">
+                      {current.role} · <span className="text-[#b5da26]">{current.company}</span>
+                    </div>
+                  </figcaption>
+                </motion.figure>
+              </AnimatePresence>
+            </div>
 
-              <div className="relative z-10">
-                <div className="font-bold text-lg">{testimonial.author}</div>
-                <div className="text-sm text-gray-400">{testimonial.role}</div>
-                <div className="text-sm text-[#b5da26]">{testimonial.company}</div>
+            <div className="mt-10 pt-8 border-t border-white/10 flex items-center justify-between gap-4">
+              <div className="flex gap-2" role="tablist" aria-label="Choose a testimonial">
+                {testimonials.map((t, i) => (
+                  <button
+                    key={t.author}
+                    type="button"
+                    role="tab"
+                    aria-selected={i === active}
+                    aria-label={t.author}
+                    title={t.author}
+                    onClick={() => setActive(i)}
+                    className={`w-11 h-11 rounded-full border-2 text-sm font-bold transition-all ${
+                      i === active
+                        ? "bg-[#b5da26] text-[#0A0A0A] border-[#b5da26]"
+                        : "bg-[#1a1a1a] text-gray-400 border-[#0A0A0A] hover:text-white"
+                    }`}
+                  >
+                    {initials(t.author)}
+                  </button>
+                ))}
               </div>
-            </motion.div>
-          ))}
+              <div className="flex items-center gap-3">
+                <span className="text-sm text-gray-500 tabular-nums">
+                  {String(active + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
+                </span>
+                {[-1, 1].map((dir) => (
+                  <button
+                    key={dir}
+                    type="button"
+                    onClick={() => go(dir)}
+                    aria-label={dir < 0 ? "Previous testimonial" : "Next testimonial"}
+                    className="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center hover:border-[#FF4DA6] hover:text-[#FF4DA6] transition-colors"
+                  >
+                    {dir < 0 ? <ChevronLeft size={20} /> : <ChevronRight size={20} />}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
