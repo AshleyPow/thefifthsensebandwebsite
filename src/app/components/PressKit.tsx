@@ -80,12 +80,13 @@ export function PressKit() {
             For Media & Organizers
           </span>
           <h2 className="text-4xl md:text-6xl font-bold mt-4 mb-6">
-            Press Kit & EPK
+            {/* Restore "Press Kit & EPK" when the EPK download box comes back */}
+            Press Kit
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-[#FF4DA6] to-[#b5da26] mx-auto mb-6" />
           <p className="text-gray-300 max-w-2xl mx-auto">
-            Download our electronic press kit PDF, open the shared media folder for photos and videos,
-            and grab the technical rider—all in one place for organizers and press.
+            Photos, performance videos, and our technical rider, all in one place for organizers
+            and press.
           </p>
         </motion.div>
 
@@ -134,6 +135,7 @@ export function PressKit() {
           ))}
         </div>
 
+        {/* EPK download hidden until the new press kit PDF is ready
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
@@ -154,6 +156,7 @@ export function PressKit() {
             Download Full Press Kit
           </a>
         </motion.div>
+        */}
       </div>
     </section>
   );
