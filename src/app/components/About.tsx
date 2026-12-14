@@ -59,8 +59,8 @@ export function About() {
 
             <div className="grid grid-cols-3 gap-6 pt-8">
               <div className="text-center">
-                <div className="text-4xl font-bold text-[#b5da26] mb-2">30+</div>
-                <div className="text-sm text-gray-400 uppercase tracking-wider">Events</div>
+                <div className="text-4xl font-bold text-[#b5da26] mb-2">50+</div>
+                <div className="text-sm text-gray-400 uppercase tracking-wider">Stages</div>
               </div>
               <div className="text-center">
                 <div className="text-4xl font-bold text-[#FF4DA6] mb-2">3+</div>
